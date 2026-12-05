@@ -28,7 +28,9 @@ model=${model//[[:cntrl:]]/}
 # Path: shorten home to ~
 if [ -n "$cwd" ]; then
   home="$HOME"
-  short_path="${cwd/#$home/~}"
+  # Tilde held in a variable: bash >= 5.2 expands a literal ~ in the replacement.
+  tilde="~"
+  short_path="${cwd/#$home/$tilde}"
 else
   short_path="$(pwd)"
   cwd="$short_path"
